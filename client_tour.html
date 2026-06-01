@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湾区豪宅看房路线 · Bay Area Home Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --ink:#23211c; --ink-soft:#5b564b;
+    --line:#d8cfba; --clay:#b25a36; --clay-deep:#8f4426;
+    --sage:#5f6b4f; --gold:#c08a2d; --amber:#c98a2b; --card:#fbf8f1;
+    --cn:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Hanken Grotesk",var(--cn); line-height:1.6; padding:0 0 64px;
+    background-image:radial-gradient(circle at 12% 8%,rgba(178,90,54,.05),transparent 40%),radial-gradient(circle at 88% 96%,rgba(95,107,79,.05),transparent 40%);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  header{padding:36px 18px 18px;max-width:640px;margin:0 auto}
+  .kicker{font-family:var(--cn);letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:var(--clay);font-weight:600}
+  h1{font-family:"Fraunces",var(--cn);font-weight:600;font-size:33px;line-height:1.1;margin:8px 0 6px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--clay-deep)}
+  .sub{font-family:var(--cn);color:var(--ink-soft);font-size:14.5px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+  .lg{display:flex;align-items:center;gap:6px;font-family:var(--cn);font-size:11.5px;color:var(--ink-soft)}
+  .swatch{width:13px;height:13px;border-radius:4px}
+  .sw-l{background:var(--card);border:1px solid var(--clay);box-shadow:inset 3px 0 0 var(--clay)}
+  .sw-p{background:#fdf6e7;border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+  .sw-i{background:#efe9dc;border:1px dashed #c4baa3}
+
+  .tabs{display:flex;gap:8px;margin:0 auto;max-width:640px;padding:12px 18px 10px;position:sticky;top:0;background:linear-gradient(var(--paper) 72%,transparent);z-index:5}
+  .tab{flex:1;font-family:var(--cn);font-weight:600;font-size:13.5px;padding:11px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:12px;cursor:pointer;transition:.18s;text-align:center}
+  .tab .d{font-family:"Fraunces";font-style:italic;color:var(--clay);margin-right:5px}
+  .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .tab.on .d{color:var(--gold)}
+
+  .day{display:none;animation:fade .4s ease}
+  .day.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .city{margin:22px 0 6px}
+  .cityhead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:5px}
+  .cityname{font-family:"Fraunces",var(--cn);font-weight:600;font-size:23px;color:var(--ink)}
+  .citycn{font-family:var(--cn);font-size:14px;color:var(--clay-deep);font-weight:600}
+  .cnt{margin-left:auto;font-family:var(--cn);font-size:11px;color:var(--sage);font-weight:600}
+  .cityintro{font-family:var(--cn);font-size:12.5px;color:var(--ink-soft);margin:8px 2px 14px;line-height:1.6}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s;margin-bottom:10px}
+  .card.listing{box-shadow:inset 4px 0 0 var(--clay)}
+  .card.planned{background:#fdf6e7;box-shadow:inset 4px 0 0 var(--amber)}
+  .card.intro{background:#efe9dc;border-style:dashed;border-color:#c4baa3}
+  .card:hover{border-color:var(--clay)}
+  .card.open{border-color:var(--clay);box-shadow:0 8px 26px -16px rgba(143,68,38,.45),inset 4px 0 0 var(--clay)}
+  .card.intro.open{box-shadow:0 8px 26px -18px rgba(0,0,0,.3)}
+
+  .head{padding:13px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:11px}
+  .head .txt{flex:1;min-width:0}
+  .badge{display:inline-block;font-family:var(--cn);font-size:10px;font-weight:700;border-radius:20px;padding:2px 8px;letter-spacing:.02em;margin-bottom:5px}
+  .b-l{background:var(--sage);color:#fff}
+  .b-p{background:rgba(201,138,43,.16);color:#8a5e12;border:1px solid rgba(201,138,43,.4)}
+  .b-i{background:#ded4be;color:#6b6250}
+  .hood{font-family:var(--cn);font-weight:600;font-size:16.5px;line-height:1.25}
+  .hood .en{font-family:"Fraunces";font-style:italic;font-weight:400;color:var(--ink-soft);font-size:13px;display:block;margin-top:1px}
+  .price{font-family:"Hanken Grotesk";font-size:12.5px;color:var(--clay-deep);font-weight:600;margin-top:4px}
+  .price .lab{font-family:var(--cn);color:var(--ink-soft);font-weight:400;font-size:11px}
+  .chev{color:var(--clay);font-size:18px;transition:.25s;margin-top:2px}
+  .card.open .chev{transform:rotate(90deg)}
+
+  .body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .card.open .body{max-height:620px}
+  .inner{padding:0 16px 15px}
+  .blurb{font-family:var(--cn);font-size:13.5px;color:var(--ink);line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+  .park{display:flex;align-items:center;gap:7px;font-family:var(--cn);font-size:12.5px;color:var(--sage);font-weight:600;margin-top:11px;background:rgba(95,107,79,.08);border-radius:9px;padding:8px 11px}
+  .homes{margin-top:11px}
+  .homes .lbl{font-family:var(--cn);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:5px}
+  .home{font-family:"Hanken Grotesk";font-size:13px;color:var(--ink);padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+  .home:last-child{border-bottom:none}
+  .home .dot{color:var(--clay)}
+  footer{max-width:640px;margin:24px auto 0;padding:16px 18px;font-family:var(--cn);font-size:11.5px;color:var(--ink-soft);text-align:center;border-top:1px solid var(--line)}
+  /* route view */
+  .rdayhead{font-family:"Fraunces",var(--cn);font-weight:600;font-size:20px;color:var(--ink);margin:20px 2px 2px;display:flex;align-items:baseline;gap:9px}
+  .rdayhead .d{font-style:italic;color:var(--clay)}
+  .rdaysub{font-family:var(--cn);font-size:11.5px;color:var(--ink-soft);margin:0 2px 8px}
+  .rmap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px;margin:2px 0 0}
+  .rmap svg{width:100%;height:auto;display:block}
+  .navbtn{display:block;text-align:center;font-family:var(--cn);font-weight:600;font-size:13px;color:#fff;background:var(--clay);border-radius:11px;padding:11px;margin:9px 0 14px;text-decoration:none}
+  .navbtn:active,.navbtn:hover{background:var(--clay-deep)}
+  .leglist{list-style:none;margin:0 0 6px}
+  .leg{display:flex;gap:11px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+  .leg:last-child{border-bottom:none}
+  .legn{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Fraunces";font-weight:600;font-size:13px;color:#fff}
+  .legt{flex:1;min-width:0}
+  .legname{font-family:var(--cn);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--clay)}
+  .legname:active,.legname:hover{color:var(--clay-deep)}
+  .legvia{font-family:var(--cn);font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.55}
+  .legvia b{color:var(--clay-deep);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Private Home Tour · 私享看房</div>
+  <h1>湾区豪宅看房 <em>路线</em></h1>
+  <div class="sub">3–4M 独立屋 · 两天行程 · 点开每个社区看介绍</div>
+  <div class="legend">
+    <span class="lg"><span class="swatch sw-l"></span>有在售房源</span>
+    <span class="lg"><span class="swatch sw-p"></span>计划带看 · 房源待补</span>
+    <span class="lg"><span class="swatch sw-i"></span>社区介绍(暂无房源)</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab on" data-day="1"><span class="d">Day 1</span>Palo Alto · Menlo Park</div>
+  <div class="tab" data-day="2"><span class="d">Day 2</span>Los Altos · Mountain View</div>
+  <div class="tab" data-day="route"><span class="d">🚗</span>看房路线</div>
+</div>
+
+<div class="wrap">
+  <div class="day on" id="day1"></div>
+  <div class="day" id="day2"></div>
+  <div class="day" id="dayroute"></div>
+</div>
+
+<footer>价格区间为大致参考,最新上市状态与精确价格以 MLS 实时为准 · 本路线为看房导览</footer>
+
+<script>
+const tour=[
+ {day:1,city:"Palo Alto",cn:"帕罗奥图",intro:"硅谷学术与科技的心脏,PAUSD 全美顶尖。3–4M 多落在 South PA,北端核心区基本在预算之上。",hoods:[
+   {st:"planned",hood:"Barron Park",en:"半乡村 · 小毛驴社区",
+    blurb:"很有个性的半乡村社区:街道蜿蜒、不少路段没有人行道、房子风格各异。招牌是 Bol Park 养的小毛驴和自行车道,Gunn 高中学区。",park:"Bol Park(小毛驴 + 步道)"},
+   {st:"listing",hood:"Greenmeadow / Green Acres",en:"经典 Eichler 社区",
+    blurb:"建筑商 Eichler 打造的规划社区,标志性的中世纪现代单层玻璃宅,社区感极强,有自己的社区中心和泳池。",park:"Mitchell Park(含 Magical Bridge)",homes:["621 Wellsbury Way"]},
+   {st:"listing",hood:"Midtown / Palo Verde",en:"踏实可步行的家庭区",
+    blurb:"沿 Middlefield Road 有可步行的小商业街,生活便利、中产家庭聚集,是 Palo Alto 里性价比比较实在的一档。",park:"Hoover · Seale · Greer Park",homes:["3991 Sutherland Dr"]},
+   {st:"intro",hood:"Old Palo Alto",en:"顶级 trophy 老钱街区",price:"约 $4.5M 起",
+    blurb:"大宅、老树、最顶级的地段,基本在预算之上。带客户开车感受一下“天花板”,理解半岛顶端的定价。"},
+   {st:"intro",hood:"Crescent Park",en:"安静优雅 · 近 downtown",price:"约 $4.5M 起",
+    blurb:"老钱气质的安静街区,大树成荫,步行可达 University Ave 下城,多数在预算之上。"},
+   {st:"intro",hood:"Community Center",en:"紧邻市中心",price:"约 $4M 起",
+    blurb:"挨着 downtown 和 Rinconada 公园/图书馆,经典优雅、生活极便利,价位偏高。"},
+   {st:"intro",hood:"Southgate",en:"小而精 · 贴 Stanford",price:"约 $3.4–4M",
+    blurb:"紧邻 Stanford 和 California Ave,街区精致紧凑,价位常常正好落在预算内。"},
+   {st:"intro",hood:"College Terrace",en:"学院气 · 贴 Stanford",price:"约 $3M 起",
+    blurb:"紧挨 Stanford,街道以名校命名,地块偏小但氛围独特,适合喜欢步行到校园的买家。"},
+   {st:"intro",hood:"Ventura",en:"转型中 · 增值想象",price:"约 $2.5–3.5M",
+    blurb:"正在重新规划(upzoning)的转型区,价位相对亲民,长持增值的想象空间较大。"},
+ ]},
+ {day:1,city:"Menlo Park",cn:"门洛帕克",intro:"氛围更松弛的半岛富裕带。El Camino 以西大地块、ranch 为主;West Menlo 的 Las Lomitas 学区是核心卖点。",hoods:[
+   {st:"listing",hood:"Sharon Heights / West Menlo",en:"老钱气质 · Sand Hill 旁",
+    blurb:"紧挨 Sand Hill 创投走廊的安静富裕区,大地块、自带高尔夫球场社区。学区是声名显赫的 Las Lomitas,是这一带溢价的核心。",park:"Sharon Park 湖景公园",homes:["20 Campo Bello Ct","1265 Altschul Ave","2140 Monterey Ave"]},
+   {st:"listing",hood:"Felton Gables / Linfield Oaks",en:"入门豪宅 · 树荫老街",
+    blurb:"贴着 Atherton 边的树荫老街区,以 1940–60 年代的房子为主,步行可达 Santa Cruz Ave 下城。价位在这一带相对亲民。",park:"Nealon Park + Santa Cruz Ave 下城",homes:["1036 Oakland Ave"]},
+   {st:"intro",hood:"Allied Arts",en:"历史感 · 可步行下城",price:"约 $3.2M 起",
+    blurb:"有历史韵味、步行可达 Santa Cruz Ave 下城的迷人街区,价位常落在预算内。"},
+   {st:"intro",hood:"Central Menlo",en:"最 prestige 的核心",price:"约 $4.6M 起",
+    blurb:"大地块、安静、最具声望的核心区,多数在预算之上,作高端对照。"},
+   {st:"intro",hood:"The Willows",en:"树荫 · 社区紧密",price:"约 $2.4–3.5M",
+    blurb:"贴近 Palo Alto / Stanford 的树荫社区,邻里关系紧密,价位较友好。"},
+ ]},
+ {day:2,city:"Los Altos",cn:"洛斯阿图斯",intro:"没有商业穿插的纯住宅城,顶级公立学区,中位约 $5M。3–4M 多是入门或要翻新的房,作为顶端对照来看。",hoods:[
+   {st:"listing",hood:"South Los Altos",en:"顶级学区 · 纯住宅",
+    blurb:"大地块、Los Altos 学区,科技高管聚集。这里价位偏高,3–4M 偏入门,正好和第二天的甜区做对照。",park:"Rancho Shopping Center · Los Altos Village",homes:["1131 Runnymead Dr","1310 Harwalt Dr","2160 Via Escalera"]},
+   {st:"intro",hood:"North / Old Los Altos",en:"贴 downtown Village",price:"约 $5M 起",
+    blurb:"紧邻迷人的 Los Altos Village 下城,最核心、最受欢迎,价位偏高。"},
+   {st:"intro",hood:"Country Club",en:"大地块 · 安静高端",price:"约 $5M 起",
+    blurb:"地块更大、环境安静的高端片区,多在预算之上。"},
+   {st:"intro",hood:"Los Altos Hills",en:"1-acre 庄园档",price:"约 $6M 起 · 1 acre",
+    blurb:"独立市、1-英亩起的庄园地块,多为化粪池/私井、无人行道。远超本预算,作“庄园档”概念了解即可。"},
+ ]},
+ {day:2,city:"Mountain View",cn:"山景城",intro:"就业近、产品多元的压轴一站。这里有 5 个值得看的社区——从大地块的 Waverly Park、环抱公园的 Cuesta Park,到最贴预算的 Blossom Valley(MV 地址却可能进 Los Altos 学区)。",hoods:[
+   {st:"listing",hood:"Waverly Park",en:"大地块 · 品质 SFH",
+    blurb:"Mountain View 里品质较高的大地块社区,被 Grant Road 与 Hwy 85 围合,核心是 Cooper Park。安静、家庭氛围强,学区为 Mountain View Whisman → Mountain View High。",park:"Cooper Park",homes:["174 Preston Dr","2725 Fairbrook Dr"]},
+   {st:"listing",hood:"Cuesta Park",en:"安静 · 环抱公园",
+    blurb:"环抱 Cuesta Park 的经典中段社区,1950 年代单层 ranch 居多、不少已翻新,步行性好、近下城与就业。",park:"Cuesta Park(招牌)",homes:["1166 Phyllis Ct"]},
+   {st:"listing",hood:"Gemello Park",en:"性价比入门 · 贴 Los Altos High",
+    blurb:"南 Mountain View、紧贴 Los Altos High 的 mid-century ranch 片区,是这几站里最贴预算下沿的一档,适合翻新增值。",park:"近 Los Altos High",homes:["1102 Solana Dr"]},
+   {st:"listing",hood:"Sylvan Park",en:"近绿道 · 步行性好",
+    blurb:"东 Mountain View、贴 Stevens Creek Trail 绿道的安静社区,1960–70 年代单层 ranch 为主,近就业、步行性好,增值潜力不错。",park:"Sylvan Park · Stevens Creek Trail",homes:["635 Tami Way"]},
+   {st:"listing",hood:"Blossom Valley",en:"性价比甜区 · 压轴",
+    blurb:"全程最贴预算的甜区:Mountain View 的地址,Cuesta Drive 一侧还能进 Los Altos 学区(以具体地址为准),大地块单层 ranch、翻新得很好。作为收尾的高潮。",park:"Cuesta Park · Varsity Park",homes:["1724 Peachtree Ct","1763 Walnut Dr","1223 Rose Ave"]},
+   {st:"intro",hood:"Old Mountain View",en:"Castro St 下城旁",price:"约 $2.3M 起",
+    blurb:"紧邻 Castro Street 下城,城市生活气息浓,多公寓/联排,价位相对友好。"},
+   {st:"intro",hood:"Monta Loma",en:"Eichler 集中区",price:"约 $2.4M",
+    blurb:"近 Google / Shoreline 的 Eichler 集中区,中世纪现代爱好者值得一看。"},
+ ]},
+];
+
+const BADGE={listing:["b-l","● 有房源"],planned:["b-p","◐ 计划带看 · 待补房源"],intro:["b-i","○ 社区介绍"]};
+
+function hoodCard(h){
+  const b=BADGE[h.st];
+  const n=(h.homes&&h.homes.length)?` ${h.homes.length} 套`:"";
+  const badge=`<span class="badge ${b[0]}">${b[1]}${h.st==='listing'?n:''}</span>`;
+  const price=h.price?`<div class="price"><span class="lab">价格区间　</span>${h.price}</div>`:"";
+  const park=h.park?`<div class="park">📍 招牌去处　${h.park}</div>`:"";
+  const homes=(h.homes||[]).map(x=>`<div class="home"><span class="dot">◆</span>${x}</div>`).join('');
+  const homeBlock=h.homes?`<div class="homes"><div class="lbl">本站房源</div>${homes}</div>`:"";
+  return `<div class="card ${h.st}" onclick="this.classList.toggle('open')">
+    <div class="head"><div class="txt">
+      ${badge}
+      <div class="hood">${h.hood}<span class="en">${h.en}</span></div>
+      ${price}
+    </div><div class="chev">›</div></div>
+    <div class="body"><div class="inner">
+      <div class="blurb">${h.blurb}</div>${park}${homeBlock}
+    </div></div>
+  </div>`;
+}
+function cityBlock(c){
+  const have=c.hoods.filter(h=>h.st==='listing').reduce((a,h)=>a+(h.homes?h.homes.length:0),0);
+  return `<div class="city">
+    <div class="cityhead"><span class="cityname">${c.city}</span><span class="citycn">${c.cn}</span><span class="cnt">${have} 套在售</span></div>
+    <div class="cityintro">${c.intro}</div>
+    ${c.hoods.map(hoodCard).join('')}
+  </div>`;
+}
+[1,2].forEach(d=>{
+  document.getElementById('day'+d).innerHTML=tour.filter(c=>c.day===d).map(cityBlock).join('');
+});
+const COL={house:'#b25a36',park:'#5f6b4f',plaza:'#5f6b4f',finale:'#c08a2d',start:'#8f4426'};
+const routeDays=[
+ {d:1,title:'Palo Alto + Menlo Park',sub:'西 → 东 → 北 · best-fit 收尾',stops:[
+   {t:'start',name:'1265 Altschul Ave',q:'1265 Altschul Ave, Menlo Park, CA',lat:37.4314226,lng:-122.2063014,via:'<b>起点</b> · West Menlo 最西,Las Lomitas 学区、大地块。'},
+   {t:'house',name:'20 Campo Bello Ct',q:'20 Campo Bello Ct, Menlo Park, CA',lat:37.4284554,lng:-122.1967669,via:'途经 <b>Sand Hill Rd 创投一条街</b>、Sharon Heights 高尔夫球场。'},
+   {t:'house',name:'2140 Monterey Ave',q:'2140 Monterey Ave, Menlo Park, CA',lat:37.4345647,lng:-122.2094854,via:'Sharon Heights、贴高尔夫球场;整条 Monterey 都是 <b>Las Lomitas</b> 学区。'},
+   {t:'park',name:'Sharon Park（歇脚）',q:'Sharon Park, Menlo Park, CA',lat:37.4245103,lng:-122.2072549,via:'湖景公园咖啡歇脚,讲 Sand Hill 财富基本面。'},
+   {t:'park',name:'Bol Park · Barron Park（看房待补）',q:'Bol Park, Palo Alto, CA',lat:37.410038,lng:-122.138797,via:'沿 Sand Hill 东行经 <b>VC 走廊、Stanford 研究园</b>,跨 El Camino 进 Barron Park;看<b>小毛驴</b>、无人行道半乡村街;El Camino 边是 <b>Buena Vista mobile home park</b>。'},
+   {t:'house',name:'621 Wellsbury Way',q:'621 Wellsbury Way, Palo Alto, CA',lat:37.4292768,lng:-122.1260874,via:'途经 <b>Gunn 高中</b>、Bol Park 自行车道、Juana Briones Park。Eichler 玻璃宅。'},
+   {t:'house',name:'3991 Sutherland Dr',q:'3991 Sutherland Dr, Palo Alto, CA',lat:37.4195139,lng:-122.1076423,via:'途经 <b>Alma / Caltrain 铁路</b>、Midtown Middlefield 小商业街。'},
+   {t:'park',name:'Mitchell Park（午餐）',q:'Mitchell Park, Palo Alto, CA',lat:37.421475,lng:-122.114825,via:'Midtown 旁,Magical Bridge 游乐场,午餐短停。'},
+   {t:'finale',name:'1036 Oakland Ave（best-fit 压轴）',q:'1036 Oakland Ave, Menlo Park, CA',lat:37.4723828,lng:-122.1655674,via:'途经 <b>Stanford Shopping Center</b>、Menlo 下城 Santa Cruz Ave、<b>Caltrain 站(Felton Gables 贴铁轨)</b>。'},
+   {t:'park',name:'Nealon Park + Santa Cruz Ave（收尾）',q:'Nealon Park, Menlo Park, CA',lat:37.4479335,lng:-122.179714,via:'收尾:社区公园 + 步行下城。'},
+ ]},
+ {d:2,title:'Los Altos → Mountain View',sub:'南 Los Altos 入门 → MV 五社区 · Sylvan Park 收尾',stops:[
+   {t:'start',name:'2160 Via Escalera',q:'2160 Via Escalera, Los Altos, CA',lat:37.3380294,lng:-122.0813618,via:'<b>起点</b> · 南 Los Altos 近山脚,大地块顶级学区。'},
+   {t:'house',name:'1310 Harwalt Dr',q:'1310 Harwalt Dr, Los Altos, CA',lat:37.358937,lng:-122.065538,via:'南 Los Altos 东侧,近 <b>Foothill Expy</b>(留意噪音)。'},
+   {t:'house',name:'1131 Runnymead Dr',q:'1131 Runnymead Dr, Los Altos, CA',lat:37.3613782,lng:-122.0860256,via:'过 <b>Grant Rd / Springer</b> 一带。'},
+   {t:'house',name:'1102 Solana Dr · Gemello Park',q:'1102 Solana Dr, Mountain View, CA',lat:37.3910674,lng:-122.1029224,via:'北上跨 El Camino、过 <b>San Antonio Center</b>;<b>Gemello Park</b>,贴 Los Altos High,最贴预算下沿。'},
+   {t:'house',name:'1166 Phyllis Ct · Cuesta Park',q:'1166 Phyllis Ct, Mountain View, CA',lat:37.379859,lng:-122.078823,via:'Grant→Cuesta 进 <b>Cuesta Park</b>,环抱公园的 ranch 区。'},
+   {t:'plaza',name:'Cuesta Park（午餐 · 学区线）',q:'Cuesta Park, Mountain View, CA',lat:37.3724034,lng:-122.0819227,via:'午餐短停;<b>Cuesta Dr 是 LASD vs Whisman 分界线</b>,讲“一条街之差”的甜区逻辑。'},
+   {t:'house',name:'1724 Peachtree Ct · Blossom Valley',q:'1724 Peachtree Ct, Mountain View, CA',lat:37.372873,lng:-122.0928889,via:'<b>Blossom Valley</b> 果园老街区 ranch。'},
+   {t:'house',name:'1763 Walnut Dr · Blossom Valley',q:'1763 Walnut Dr, Mountain View, CA',lat:37.3717823,lng:-122.0921487,via:'Blossom Valley 核心,大地块 ranch。'},
+   {t:'house',name:'1223 Rose Ave · Blossom Valley',q:'1223 Rose Ave, Mountain View, CA',lat:37.370721,lng:-122.0905026,via:'Blossom Valley;近 12 月中位 ~$4.1M、常多 offer。'},
+   {t:'house',name:'174 Preston Dr · Waverly Park',q:'174 Preston Dr, Mountain View, CA',lat:37.3639366,lng:-122.077098,via:'Grant Rd 以东进 <b>Waverly Park</b>,近 Cooper Park;同区 2725 Fairbrook 在售 $4.595M。'},
+   {t:'finale',name:'635 Tami Way · Sylvan Park（压轴）',q:'635 Tami Way, Mountain View, CA',lat:37.3804269,lng:-122.060022,via:'压轴:Hwy 85 以东 <b>Sylvan Park</b>,贴 Stevens Creek Trail 绿道($2.88M)。'},
+ ]},
+];
+function projectDay(stops){
+  const VBW=600,VBH=400,pad=46,cos=Math.cos(37.4*Math.PI/180);
+  const P=stops.map(s=>({mx:s.lng*cos,my:s.lat}));
+  const xs=P.map(p=>p.mx),ys=P.map(p=>p.my);
+  const minx=Math.min.apply(0,xs),maxx=Math.max.apply(0,xs),miny=Math.min.apply(0,ys),maxy=Math.max.apply(0,ys);
+  const iw=VBW-2*pad,ih=VBH-2*pad,dw=(maxx-minx)||1e-6,dh=(maxy-miny)||1e-6;
+  const sc=Math.min(iw/dw,ih/dh),ox=pad+(iw-dw*sc)/2,oy=pad+(ih-dh*sc)/2;
+  let xy=P.map(p=>({x:ox+(p.mx-minx)*sc,y:oy+(maxy-p.my)*sc}));
+  const MIN=28;
+  for(let i=1;i<xy.length;i++){let tr=0;while(tr<60&&xy.some((q,j)=>j<i&&Math.hypot(xy[i].x-q.x,xy[i].y-q.y)<MIN)){const a=i*2.39996;xy[i].x+=Math.cos(a)*7;xy[i].y+=Math.sin(a)*7;tr++;}}
+  xy=xy.map(p=>({x:Math.max(pad,Math.min(VBW-pad,p.x)),y:Math.max(pad,Math.min(VBH-pad,p.y))}));
+  return {xy:xy,VBW:VBW,VBH:VBH};
+}
+function svgDay(stops){
+  const r=projectDay(stops),xy=r.xy,VBW=r.VBW,VBH=r.VBH;
+  const path='M '+xy.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L ');
+  let grid='';for(let gx=60;gx<VBW;gx+=60)grid+='<line x1="'+gx+'" y1="0" x2="'+gx+'" y2="'+VBH+'" stroke="#e7decb"/>';
+  for(let gy=60;gy<VBH;gy+=60)grid+='<line x1="0" y1="'+gy+'" x2="'+VBW+'" y2="'+gy+'" stroke="#e7decb"/>';
+  let marks='';
+  stops.forEach(function(s,i){const p=xy[i],c=COL[s.t]||'#b25a36';
+    marks+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="13" fill="'+c+'" stroke="#fbf8f1" stroke-width="2.5"/>'+
+    '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+4.6).toFixed(1)+'" font-family="Fraunces,serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">'+(i+1)+'</text>';});
+  return '<svg viewBox="0 0 '+VBW+' '+VBH+'" xmlns="http://www.w3.org/2000/svg">'+
+    '<rect x="1" y="1" width="'+(VBW-2)+'" height="'+(VBH-2)+'" rx="14" fill="#f8f3e8" stroke="#d8cfba"/>'+
+    '<g opacity="0.55" stroke-width="1">'+grid+'</g>'+
+    '<path d="'+path+'" fill="none" stroke="#b25a36" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.85"/>'+
+    marks+
+    '<g transform="translate('+(VBW-30)+',30)"><text x="0" y="0" font-family="Hanken Grotesk,sans-serif" font-size="11" fill="#8f4426" text-anchor="middle" font-weight="700">N</text><path d="M0 5 L-4 15 L0 11 L4 15 Z" fill="#8f4426"/></g>'+
+    '</svg>';
+}
+function navUrl(stops){
+  const enc=function(s){return encodeURIComponent(s.q)};
+  const o=enc(stops[0]),d=enc(stops[stops.length-1]);
+  const w=stops.slice(1,-1).map(enc).join('%7C');
+  return 'https://www.google.com/maps/dir/?api=1&origin='+o+'&destination='+d+'&waypoints='+w+'&travelmode=driving';
+}
+function legList(stops){
+  return '<ul class="leglist">'+stops.map(function(s,i){const c=COL[s.t]||'#b25a36';
+    return '<li class="leg"><div class="legn" style="background:'+c+'">'+(i+1)+'</div><div class="legt"><a class="legname" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.q)+'" target="_blank" rel="noopener">'+s.name+'</a><div class="legvia">'+s.via+'</div></div></li>';}).join('')+'</ul>';
+}
+document.getElementById('dayroute').innerHTML=routeDays.map(function(rd){
+  return '<div class="rdayhead"><span class="d">Day '+rd.d+'</span>'+rd.title+'</div>'+
+   '<div class="rdaysub">'+rd.sub+'　·　示意图(相对位置,非街道比例)</div>'+
+   '<div class="rmap">'+svgDay(rd.stops)+'</div>'+
+   '<a class="navbtn" href="'+navUrl(rd.stops)+'" target="_blank" rel="noopener">📍 用 Google Maps 导航整条 Day '+rd.d+' 路线</a>'+
+   legList(rd.stops);
+}).join('');
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  document.querySelectorAll('.day').forEach(d=>d.classList.remove('on'));
+  document.getElementById('day'+t.dataset.day).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>

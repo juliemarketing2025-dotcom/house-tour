@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 看房简报 · Showing Brief（内部）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c1b18; --panel:#262420; --panel2:#2d2b26; --ink:#ece6d8; --soft:#a59c89;
+    --line:#3c3933; --clay:#d98a5b; --gold:#d4af52; --sage:#9bb37a; --red:#e0775f;
+    --cn:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",var(--cn);line-height:1.6;padding:0 0 70px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 18px}
+  header{max-width:780px;margin:0 auto;padding:36px 18px 18px}
+  .kicker{font-family:var(--cn);letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:var(--clay);font-weight:600}
+  h1{font-family:"Fraunces",var(--cn);font-weight:600;font-size:31px;line-height:1.12;margin:8px 0 6px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .sub{font-family:var(--cn);color:var(--soft);font-size:14px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--cn);font-size:12px;color:var(--soft)}
+  .legend b{color:var(--ink)}
+  .tag{display:inline-block;font-family:var(--cn);font-size:10.5px;font-weight:600;border-radius:20px;padding:2px 9px;letter-spacing:.02em}
+  .t-eich{background:rgba(212,175,82,.16);color:var(--gold);border:1px solid rgba(212,175,82,.35)}
+  .t-old{background:rgba(155,179,122,.15);color:var(--sage);border:1px solid rgba(155,179,122,.35)}
+  .t-fit{background:var(--sage);color:#1c1b18}
+
+  .controls{max-width:780px;margin:0 auto;padding:8px 18px 4px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-family:var(--cn);font-size:12.5px;font-weight:600;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}
+  .btn:hover{color:var(--ink);border-color:var(--clay)}
+
+  .dayband{font-family:var(--cn);font-size:13px;font-weight:600;color:var(--gold);margin:24px 2px 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+  .dayband span{color:var(--soft);font-weight:400}
+
+  .area{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:13px;overflow:hidden}
+  .ahead{padding:15px 18px;cursor:pointer;display:flex;align-items:flex-start;gap:12px}
+  .anum{font-family:"Fraunces";font-style:italic;color:var(--clay);font-size:20px;font-weight:500;min-width:24px}
+  .atxt{flex:1;min-width:0}
+  .ahood{font-family:var(--cn);font-weight:600;font-size:18px;line-height:1.2}
+  .aen{font-family:"Fraunces";font-style:italic;font-weight:400;color:var(--soft);font-size:13.5px}
+  .ahomes{font-family:"Hanken Grotesk";font-size:12.5px;color:var(--clay);margin-top:5px}
+  .atags{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+  .chev{color:var(--clay);font-size:20px;transition:.25s}
+  .area.open .chev{transform:rotate(90deg)}
+
+  .abody{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .area.open .abody{max-height:1400px}
+  .ainner{padding:0 18px 18px}
+  .row{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-family:var(--cn);font-size:13.5px}
+  .rk{flex:0 0 92px;color:var(--soft);font-weight:600;font-size:12px;letter-spacing:.02em}
+  .rv{flex:1;color:var(--ink);line-height:1.6}
+  .rv b{color:var(--gold);font-weight:600}
+  .comps{display:flex;flex-direction:column;gap:3px}
+  .comps .c{font-family:"Hanken Grotesk";font-size:12.5px;color:var(--soft)}
+  .flags{margin-top:13px;background:rgba(224,119,95,.09);border:1px solid rgba(224,119,95,.32);border-radius:11px;padding:12px 14px}
+  .flags .fh{font-family:var(--cn);font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+  .flags ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .flags li{font-family:var(--cn);font-size:13px;color:var(--ink);line-height:1.55;padding-left:18px;position:relative}
+  .flags li:before{content:"▸";position:absolute;left:0;color:var(--red)}
+  .flags li b{color:var(--red);font-weight:600}
+
+  .estate{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px dashed var(--gold);border-radius:14px;padding:18px;margin:20px 0 8px}
+  .estate h3{font-family:var(--cn);font-size:16px;color:var(--gold);margin-bottom:4px}
+  .estate .en2{font-family:"Fraunces";font-style:italic;color:var(--soft);font-size:13px}
+  .estate p{font-family:var(--cn);font-size:13.5px;color:var(--ink);margin-top:10px;line-height:1.65}
+  .estate p b{color:var(--gold)}
+  footer{max-width:780px;margin:24px auto 0;padding:16px 18px;font-family:var(--cn);font-size:11.5px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+  @media print{body{background:#fff;color:#000}.btn,.controls{display:none}.area,.estate{break-inside:avoid;border-color:#ccc}.area .abody{max-height:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Showing Brief · 内部 / Co-op Agent</div>
+  <h1>Agent 看房简报 — <em>3–4M SFH</em></h1>
+  <div class="sub">逐区:房价水平 · 学区 · 周边房龄 · 近期成交 · 区域定位 · 重点硬伤</div>
+  <div class="legend">
+    <span><span class="tag t-eich">Eichler 区</span></span>
+    <span><span class="tag t-old">准老钱 / Prestige</span></span>
+    <span><span class="tag t-fit">最贴预算</span></span>
+    <span><b>所有价格/成交以 MLS 为准</b></span>
+  </div>
+</header>
+
+<div class="controls">
+  <button class="btn" onclick="setAll(true)">展开全部</button>
+  <button class="btn" onclick="setAll(false)">收起全部</button>
+  <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+</div>
+
+<div class="wrap" id="root"></div>
+
+<footer>近期成交为方向性参考,精确 comp / DOM / 学区边界请以 MLS + 学区官网逐套核实 · 老房务必查 disclosure（管线、基础、permit）</footer>
+
+<script>
+const D1=[
+ {n:4,city:"Menlo Park",hood:"Sharon Heights / West Menlo",en:"Sand Hill 创投走廊旁",homes:"20 Campo Bello Ct · 1265 Altschul Ave · 2140 Monterey Ave (94025)",tags:[["t-old","准老钱/Prestige"]],
+  area:"El Camino 以西,Sand Hill Rd 以南、Alameda de las Pulgas 以西到 280 山脚;Monterey Ave 一带贴 Sharon Heights 高尔夫。",
+  price:"West Menlo 原始状态约 <b>$4M–$6M</b>、翻新 $5M–$9M、新建/大地块 $9M–$15M+;成交常 105–115% 挂牌。<b>$3–4M 够不到标准独立屋</b>,只剩 Sharon Heights 的 condo/townhome 或极少见 fixer——先管理客户预期。",
+  school:"<b>Las Lomitas</b> 小学区（Las Lomitas Elem + La Entrada Middle）→ Menlo-Atherton High,全加州前 1%。1265 Altschul 就在学区办公室那条街;整条 Monterey Ave 均 Las Lomitas。",
+  age:"多 1960s ranch + 大量翻新/新建。",
+  level:"Stanford 教授 + Sand Hill 创投的高知富裕区;prestige 高,但非最老钱（那是 Atherton）。",
+  comps:["Monterey Ave 多 $3M–$6M+（带泳池/大地块 ranch）","West Menlo 原始 $4–6M / 翻新 $5–9M"],
+  flags:["<b>$3–4M 基本买不到标准 SFH</b>——本区最大预期落差,先和客户讲清","学区边缘个别地址(MPCSD vs Las Lomitas)逐套核实","区内 SFH / condo / townhome 混杂,先确认产品类型","西缘贴 <b>I-280</b>,部分街有高速噪音","部分房 backs to 高尔夫球场（景观 vs 球飞入/农药,双刃）"]},
+ {n:1,city:"Palo Alto",hood:"Barron Park",en:"半乡村 · 小毛驴",homes:"暂无 active listing（建议补一套）",tags:[],
+  area:"South PA,El Camino 以西,大致 Matadero Creek / Gunn / 280 山脚之间。",
+  price:"跨度大,3–4M 有不错的;大 lot custom 更高。",
+  school:"PAUSD — Barron Park Elem → Fletcher Middle → Gunn High。<b>高中按地址 attendance area(JLS/Greene 同 feed Gunn 与 Paly),逐套核实。</b>",
+  age:"很杂:老 ranch、custom、新建混在一起。",
+  level:"PA 的“中上、有个性”档,非 trophy（trophy 是 Old PA/Crescent Park）。",
+  comps:["按具体街道差异大,需逐路段拉 comp"],
+  flags:["<b>Buena Vista Mobile Home Park</b>（3980 El Camino,全 PA 唯一 mobile home park,正改建为 <b>61 户 affordable 公寓 + 44 户 mobile home</b>）就在 Barron Park 的 El Camino 边——紧邻 El Camino 的房子受影响","部分街道<b>无人行道</b>、半乡村路况","<b>Matadero / Barron Creek 历史水患</b>,查 flood zone","近 El Camino / Foothill 噪音"]},
+ {n:2,city:"Palo Alto",hood:"Greenmeadow / Green Acres",en:"经典 Eichler 规划社区",homes:"621 Wellsbury Way (94306) · ~1,710sf / 6,800sf lot",tags:[["t-eich","Eichler 区"]],
+  area:"South PA,Alma 以西、Charleston / E Meadow 一带,紧邻 Charleston Center 与 Cubberley。",
+  price:"3–4M 入门到中段。",
+  school:"PAUSD — Fairmeadow Elem → JLS Middle → Gunn High。<b>高中以地址为准(JLS 同 feed Gunn 与 Paly)。</b>",
+  age:"多 1950s Eichler / ranch,原始 6–7k lot。",
+  level:"Eichler 迷的核心社区,社区中心 + 泳池,community 极强。",
+  comps:["South PA SFH 普遍 $3–5M 段","Eichler 原貌 vs 翻新差价明显"],
+  flags:["<b>Eichler 专属硬伤</b>:平/低坡屋顶易漏、地暖埋在 slab 里（radiant heat 老化维修贵）、大面积单层玻璃（隔热保温差、能耗高）、post-and-beam 改造受限、原始电路","贴 San Antonio / El Camino 的街有交通噪音","翻新要留意是否破坏 Eichler 原结构（影响转售给 Eichler 买家）"]},
+ {n:3,city:"Palo Alto",hood:"Midtown / Palo Verde",en:"踏实可步行家庭区",homes:"3991 Sutherland Dr (94303)",tags:[],
+  area:"Oregon Expy–Loma Verde、Alma–W Bayshore,沿 Middlefield Rd。",
+  price:"3–4M 较实在;PA 里性价比偏好的一档。",
+  school:"PAUSD — Palo Verde Elem → JLS,高中视线 Gunn 或 Paly（<b>核实</b>）。",
+  age:"1950–60 ranch + Palo Verde/Royal Manor 的 Eichler 子区。",
+  level:"PA 的踏实中产档;含 Eichler 片。",
+  comps:["Midtown SFH 多 $3–4.5M","Palo Verde Eichler 原貌段稍低"],
+  flags:["西侧贴 <b>Alma / Caltrain 铁轨</b>,近 Alma 的街有火车噪音","东侧近 <b>101 / W Bayshore</b>,部分 flood zone（Adobe Creek）","Eichler 子区同上 Eichler 硬伤"]},
+ {n:5,city:"Menlo Park",hood:"Felton Gables / Linfield Oaks",en:"入门豪宅 · 树荫老街",homes:"1036 Oakland Ave (94025) · $3.749M · 4/3 · 2,492sf · 1948 建",tags:[["t-fit","最贴预算"]],
+  area:"El Camino 以东,Encinal / Oak Grove / Ravenswood 一带,贴 Atherton 边。",
+  price:"Felton Gables 中位 ~<b>$3.66M</b>、Linfield Oaks ~$2.4M;Oakland 这套 $3.749M,在市约 35 天。",
+  school:"<b>Menlo Park City</b>（Laurel Elem · Hillview Middle · Menlo-Atherton High）—— <b>不是 Las Lomitas</b>。",
+  age:"多 <b>1940–60</b> 老宅（Oakland 这套 1948）。",
+  level:"入门豪宅 / family;比 West Menlo 亲民。",
+  comps:["Felton Gables 中位 ~$3.66M","Linfield Oaks 含公寓段、中位 ~$2.4M"],
+  flags:["<b>紧贴 Caltrain 铁轨 → 火车噪音</b>（Felton Gables 夹在 El Camino 与铁路之间）","<b>加州高铁(HSR)</b> 曾讨论穿过 Felton Gables / Linfield Oaks → 未来不确定性,可查最新走线","Linfield Oaks <b>租赁 / 空置比例偏高</b>,投资客混杂","1940–60 老宅,系统/管线老化,查 permit 与改造史"]},
+];
+const D2=[
+ {n:1,city:"Los Altos",hood:"South Los Altos",en:"顶级学区 · 纯住宅",homes:"1131 Runnymead Dr · 1310 Harwalt Dr · 2160 Via Escalera (94024)",tags:[["t-old","Prestige"]],
+  area:"Foothill Expy 两侧、Springer / Grant 一带延伸至山脚。",
+  price:"<b>SFR 中位 ~$5M、9 天成交、109% over list</b> → 3–4M 偏入门或要翻新。",
+  school:"<b>LASD</b>（Springer/Almond/Santa Rita/Loyola 视线）→ MVLA（Los Altos / Mountain View High）。",
+  age:"1950–60 ranch 居多,很多可重建。",
+  level:"顶级、纯住宅、tech 高管聚集。",
+  comps:["1141 Covington Rd ~$3.898M（3/3,入门段示例）","LA 全市平均成交 ~$5.28M"],
+  flags:["3–4M 在 LA 多是<b>要翻新的旧房</b>,把改造成本算进总价","部分 backs to <b>Foothill Expy</b>（噪音）","Via Escalera 偏南近山脚——查坡地 / 树木遮挡 / 排水","Grant、Springer 等主路沿线噪音"]},
+  {n:2,city:"Mountain View",hood:"Waverly Park",en:"大地块品质 SFH · 安静",homes:"174 Preston Dr · 2725 Fairbrook Dr（$4.595M·6bd/3.5ba）(94040)",tags:[["t-old","品质大地块"]],
+  area:"Grant Road、Hwy 85、Sleeper Ave、Bryant Ave 围合,核心 Cooper Park（Chesley Ave）;MV 最南、贴 Hwy 85,近 Los Altos/Sunnyvale。",
+  price:"大地块品质 SFH,约 <b>$3–4.5M+</b>（新建/大 lot 如 The Enclave 更高;Fairbrook 这套 $4.595M）。",
+  school:"<b>MVWSD（Huff / Bubb · Graham 中学）→ Mountain View High</b>。无 LASD。",
+  age:"多 1960s 起 large-lot SFH,部分新建（The Enclave 53 户、约 8,000sf lot）。",
+  level:"MV 里偏高端的纯住宅、家庭氛围强、安静。",
+  comps:["2725 Fairbrook Dr 在售 $4.595M（2,962sf）","Martens-Carmelita 一带价更高"],
+  flags:["东缘贴 <b>Hwy 85</b> 噪音","社区大、mini-communities,逐街道差异大","高中是 <b>Mountain View High（非 Los Altos High）</b>——别当 LASD 卖","老 ranch 查基础/管线/电路"]},
+ {n:3,city:"Mountain View",hood:"Cuesta Park",en:"安静 · 环抱公园",homes:"1166 Phyllis Ct（约 $3M+）(94040)",tags:[],
+  area:"Grant Rd 以西、Cuesta Dr 以北,环抱 Cuesta Park;近下城与就业。",
+  price:"SFH 约 <b>$3–4M</b>（邻 1162 Phyllis Ct 现值约 $3.16M）。",
+  school:"<b>MVWSD（Bubb · Graham）→ Mountain View High</b>。",
+  age:"多 1950s ranch,不少翻新。",
+  level:"安静、步行性好、家庭欢迎的经典中段社区。",
+  comps:["1162 Phyllis Ct 现值约 $3.16M","近 Cuesta Dr 边界处逐套核实学区"],
+  flags:["近 Cuesta Dr / Grant Rd 一侧查交通噪音","近 Cuesta Dr 边界——确认是 Bubb（MVWSD）不是误入 LASD","1950s ranch 查管线/基础"]},
+ {n:4,city:"Mountain View",hood:"Gemello Park",en:"性价比入门 · 贴 Los Altos High",homes:"1102 Solana Dr（约 $3M 出头）(94040)",tags:[["t-fit","最贴预算下沿"]],
+  area:"南/西南 MV、贴 El Camino 与 Los Altos 边界,近 Los Altos High。",
+  price:"mid-century ranch,约 <b>$2.5–3.5M</b>（1174 Solana 2025 成交 $3.15M）——本批里最贴预算下沿。",
+  school:"MVWSD（小学）+ MVLA（贴 <b>Los Altos High</b>,视地址）。",
+  age:"多 1951–52 ranch,小到中 lot;可翻新/重建（部分可建到 3,500sf）。",
+  level:"性价比入门段,适合翻新增值。",
+  comps:["1174 Solana Dr 2025 成交 $3.15M","1184 Solana 大 lot,曾 $2.4M"],
+  flags:["近 <b>El Camino / Foothill Expy</b> 噪音","高中 Los Altos vs Mountain View High 视地址核实","1950s 小 ranch 查管线/基础;翻新空间查 city 规划"]},
+ {n:5,city:"Mountain View",hood:"Blossom Valley",en:"性价比甜区 · 学区套利",homes:"1763 Walnut Dr · 1223 Rose Ave · 1724 Peachtree Ct (94040)",tags:[["t-fit","最贴预算"]],
+  area:"Springer Rd 与 Miramonte Ave 之间,被 <b>Cuesta Dr 一分为二</b>;含 Springer Meadows / Varsity Park 等。",
+  price:"近 12 月中位成交 ~<b>$4.1M</b>、约 10 天;常 5 个 offer——<b>正中价位</b>。",
+  school:"<b>关键</b>:Cuesta Dr 一侧 <b>LASD</b>（Springer + Blach）、另一侧 MVWSD（Bubb/Huff）→ <b>逐套核实小学</b>。",
+  age:"1950s orchard-era ranch（多已翻新）。",
+  level:"套利甜区:MV 地址 + LA 学区,长持增值稳。",
+  comps:["1887 Walnut · 1513 Meadow Ln · 1849 Fordham Way（94040 近成交）","Cuesta Dr 沿线跨界街核实学区"],
+  flags:["<b>学区线</b>头号坑:以为进 Springer/LASD 结果落 Whisman——成交前书面核实","部分近 <b>Foothill Expy / Grant Rd</b> 噪音","orchard-era 老房查 <b>镀锌水管 / knob-and-tube / 基础</b>"]},
+ {n:6,city:"Mountain View",hood:"Sylvan Park",en:"近绿道 · 步行性好",homes:"635 Tami Way（在售 $2.88M·3bd/2.5ba）(94041)",tags:[],
+  area:"东/中 MV（94041）,Sylvan Ave、贴 Stevens Creek Trail、Stierlin Estates 南、Hwy 85 以东。",
+  price:"近一年中位约 <b>$3.3M</b>、同比 +24.8%;Tami Way 这套 $2.88M。",
+  school:"<b>MVWSD（Landels 一带 · Graham）→ Mountain View High</b>。",
+  age:"多 1960–70s 单层 ranch（不少翻新);Tami Way/Sylvan Green 一带含 1986 二层 + HOA。",
+  level:"步行性好、近绿地与就业的安静社区,有增值潜力。",
+  comps:["635 Tami Way 在售 $2.88M","Grant-Sylvan Park 中位 ~$3.3–3.5M、约 8–11 天售出"],
+  flags:["近 <b>Central Expy / Hwy 85</b> 噪音","部分为 1986 二层 + <b>HOA</b>（Sylvan Green/Tami Way ~$600/yr）,确认产品类型","老 ranch 查管线/基础"]},
+];
+
+function tag(t){return `<span class="tag ${t[0]}">${t[1]}</span>`}
+function card(s){
+  const tags=(s.tags||[]).map(tag).join('');
+  const comps=(s.comps||[]).map(c=>`<div class="c">· ${c}</div>`).join('');
+  const flags=(s.flags||[]).map(f=>`<li>${f}</li>`).join('');
+  return `<div class="area">
+    <div class="ahead" onclick="this.parentNode.classList.toggle('open')">
+      <div class="anum">${s.n}</div>
+      <div class="atxt">
+        <div class="ahood">${s.hood} <span class="aen">${s.en}</span></div>
+        <div class="ahomes">${s.homes}</div>
+        <div class="atags">${tags}</div>
+      </div>
+      <div class="chev">›</div>
+    </div>
+    <div class="abody"><div class="ainner">
+      <div class="row"><div class="rk">区域范围</div><div class="rv">${s.area}</div></div>
+      <div class="row"><div class="rk">房价水平</div><div class="rv">${s.price}</div></div>
+      <div class="row"><div class="rk">学区</div><div class="rv">${s.school}</div></div>
+      <div class="row"><div class="rk">周边房龄</div><div class="rv">${s.age}</div></div>
+      <div class="row"><div class="rk">区域定位</div><div class="rv">${s.level}</div></div>
+      <div class="row"><div class="rk">近期成交</div><div class="rv"><div class="comps">${comps}</div></div></div>
+      <div class="flags"><div class="fh">⚠ 重点硬伤 / 看房注意</div><ul>${flags}</ul></div>
+    </div></div>
+  </div>`;
+}
+function band(l,sb){return `<div class="dayband">${l} <span>${sb}</span></div>`}
+function pick(arr,c){return arr.filter(x=>x.city===c).map(card).join('')}
+document.getElementById('root').innerHTML=
+  band('DAY 1 · Palo Alto','· PAUSD 顶尖 · 3–4M 多在 South PA')+pick(D1,'Palo Alto')+
+  band('DAY 1 · Menlo Park','· Las Lomitas 核心 · 高端 → best-fit')+pick(D1,'Menlo Park')+
+  band('DAY 2 · Los Altos','· 中位 ~$5M · 3–4M 偏入门')+pick(D2,'Los Altos')+
+  band('DAY 2 · Mountain View','· 五社区 · 学区甜区 · 压尾')+pick(D2,'Mountain View')+
+  `<div class="estate">
+     <h3>＋ 1-Acre / 庄园档（背景补充,暂无 active listing）</h3>
+     <div class="en2">Los Altos Hills · West Atherton/Lindenwood · Portola Valley/Woodside · Stanford Weekend Acres</div>
+     <p><b>价位</b>:远超 3–4M(Los Altos Hills 中位 ~$6M、Atherton ~$8M+)——高于本预算,作为"真·老钱/庄园"档让客户有概念即可。</p>
+     <p><b>学区</b>:各异(Los Altos Hills 多 LASD/Bullis;Atherton 多 Las Lomitas/Menlo;Portola Valley/Woodside 各自小区域)。</p>
+     <p><b>acre 区专属硬伤</b>:多为 <b>septic 化粪池</b>(非市政下水)、<b>私井/私有道路</b>、道路与景观维护自担、<b>无人行道</b>、山区 <b>坡地/滑坡/地质 + 防火(WUI)</b> 风险、通勤更远、难以 subdivide。要找的话我可以补一套 active listing 进来。</p>
+   </div>`;
+function setAll(open){document.querySelectorAll('.area').forEach(a=>a.classList.toggle('open',open))}
+setAll(true);
+</script>
+</body>
+</html>
